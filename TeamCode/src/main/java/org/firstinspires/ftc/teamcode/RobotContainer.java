@@ -9,6 +9,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.commands.AimChassis;
 import org.firstinspires.ftc.teamcode.commands.DriveChassis;
 import org.firstinspires.ftc.teamcode.commands.FieldCentricDrive;
+import org.firstinspires.ftc.teamcode.commands.HorizontalChassis;
 import org.firstinspires.ftc.teamcode.commands.RangeChassis;
 import org.firstinspires.ftc.teamcode.subsystems.Chassis;
 import org.firstinspires.ftc.teamcode.subsystems.Limelight;
@@ -63,7 +64,7 @@ public class RobotContainer {
                 Constants.ControllerConstants.maxPower,
                 telemetry);
         this.gamepad = gamepad;
-        configureBindings();
+        testco();
 
     }
     public void configureBindings(){
@@ -71,6 +72,12 @@ public class RobotContainer {
                 getLimelightCommand(limelight,
                         chassis,
                         gamepad)
+        );
+    }
+    public void testco(){
+        chassis.setDefaultCommand(
+                new HorizontalChassis(chassis,
+                        ()->gamepad.left_stick_y,limelight,0)
         );
     }
 }

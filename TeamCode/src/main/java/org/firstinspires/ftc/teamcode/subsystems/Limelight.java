@@ -30,6 +30,7 @@ public class Limelight extends SubsystemBase {
         telemetry.setMsTransmissionInterval(11);
 
         limelight3A.start();
+
         CommandScheduler.getInstance().registerSubsystem(this);
 
         distanceFromCamera = ()->{
