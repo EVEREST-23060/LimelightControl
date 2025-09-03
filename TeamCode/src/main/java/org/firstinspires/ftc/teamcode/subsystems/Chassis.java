@@ -36,6 +36,7 @@ public class Chassis extends SubsystemBase {
     public void drive(double x, double y, double z){
         double denominator = Math.max(Math.abs(x)+Math.abs(y)+Math.abs(z), 1);
 
+
         double frontLeftPower = (y+x-z)*maxPower/denominator;
         double frontRightPower = (y-x+z)*maxPower/denominator;
         double backLeftPower = (y-x-z)*maxPower/denominator;
