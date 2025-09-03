@@ -64,7 +64,7 @@ public class RobotContainer {
                 Constants.ControllerConstants.maxPower,
                 telemetry);
         this.gamepad = gamepad;
-        testco();
+        configureBindings();
 
     }
     public void configureBindings(){

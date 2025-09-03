@@ -4,6 +4,7 @@ import static org.firstinspires.ftc.teamcode.Constants.LimelightConstants.height
 import static org.firstinspires.ftc.teamcode.Constants.LimelightConstants.targHeight;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -12,6 +13,7 @@ import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.ufpackages.CommandBased.CommandScheduler;
 import org.firstinspires.ftc.teamcode.ufpackages.CommandBased.SubsystemBase;
 
+import java.util.List;
 import java.util.function.DoubleSupplier;
 
 public class Limelight extends SubsystemBase {
@@ -55,6 +57,15 @@ public class Limelight extends SubsystemBase {
     @Override
     public void periodic() {
         result = limelight3A.getLatestResult();
+        List<LLResultTypes.DetectorResult> detectorResults = result.getDetectorResults();
+        for(LLResultTypes.DetectorResult r : detectorResults){
+            telemetry.addData("Label, Confidence, Tx, Ty",
+                    "[%s, %f, %f, %f]",
+                    r.getClassName(),
+                    r.getConfidence(),
+                    r.getTargetXDegrees(),
+                    r.getTargetYDegrees());
+        }
         double distance = distanceFromCamera.getAsDouble();
         double horizontalDistance = this.horizontalDistance.getAsDouble();
         telemetry.addData("is valid", isValid());
